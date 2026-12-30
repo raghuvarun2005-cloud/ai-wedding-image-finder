@@ -37,6 +37,9 @@ export function getStoredUser() {
 export const apiClient = axios.create({
   baseURL: API_BASE_URL,
   timeout: 60000,
+  headers: {
+    'ngrok-skip-browser-warning': 'true',
+  },
 });
 
 apiClient.interceptors.request.use((config) => {
