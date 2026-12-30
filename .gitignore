@@ -1,0 +1,37 @@
+# Secrets & environment files
+.env
+backend/.env
+frontend/.env
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# Runtime database, uploads, and AI model caches
+*.db
+*.db-wal
+*.db-shm
+backend/storage/
+backend/models_cache/
+storage/
+models_cache/
+
+# Node / Vite
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+npm-debug.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
