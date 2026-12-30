@@ -22,6 +22,7 @@ backend/storage/
 backend/models_cache/
 storage/
 models_cache/
+logs/
 
 # Node / Vite
 node_modules/
