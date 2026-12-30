@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Check, Copy, Download, ExternalLink, Printer, X } from 'lucide-react';
+import ApiImage, { downloadApiFile } from './ApiImage.jsx';
 
 export default function QrModal({ event, open, onClose }) {
   const dialogRef = useRef(null);
@@ -50,7 +51,7 @@ export default function QrModal({ event, open, onClose }) {
 
           <div className="mt-6 p-4 rounded-2xl bg-[#FCFBF7] border border-[#E7DFD1] inline-block shadow-inner">
             {event.qr_image_url ? (
-              <img
+              <ApiImage
                 src={event.qr_image_url}
                 alt={`QR code for ${event.bride_name} and ${event.groom_name}`}
                 className="w-52 h-52 object-contain mx-auto rounded-lg"
@@ -82,14 +83,14 @@ export default function QrModal({ event, open, onClose }) {
           </div>
 
           <div className="mt-5 grid grid-cols-2 gap-2.5">
-            <a
-              href={event.qr_image_url}
-              download={`qr-${event.slug}.png`}
+            <button
+              type="button"
+              onClick={() => downloadApiFile(event.qr_image_url, `qr-${event.slug}.png`)}
               className="btn-gold py-2.5 px-4 text-xs inline-flex items-center justify-center gap-1.5"
             >
               <Download className="w-3.5 h-3.5" />
               Download PNG
-            </a>
+            </button>
             <a
               href={event.guest_url}
               target="_blank"

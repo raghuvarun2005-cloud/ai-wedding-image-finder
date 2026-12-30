@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight, Download, Users, X } from 'lucide-react';
+import ApiImage, { downloadApiFile } from './ApiImage.jsx';
 
 /**
  * Full-screen image preview lightbox built with the native HTML <dialog> element,
@@ -104,14 +105,14 @@ export default function LightboxDialog({
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
-              <a
-                href={current.download_url}
-                download={current.original_filename}
+              <button
+                type="button"
+                onClick={() => downloadApiFile(current.download_url, current.original_filename)}
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#C5A059] hover:bg-[#B28C43] text-white text-xs font-semibold transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
                 Download
-              </a>
+              </button>
               <button
                 type="button"
                 onClick={() => dialogRef.current?.close()}
@@ -125,7 +126,7 @@ export default function LightboxDialog({
 
           {/* Image container */}
           <div className="relative flex-1 min-h-0 flex items-center justify-center bg-[#0F0D0B] p-2 sm:p-4">
-            <img
+            <ApiImage
               src={current.image_url}
               alt={current.original_filename}
               className="max-h-[75dvh] max-w-[88dvw] w-auto h-auto object-contain rounded-lg"

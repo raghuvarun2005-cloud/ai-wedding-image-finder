@@ -17,6 +17,7 @@ import Navbar from '../components/Navbar.jsx';
 import LoadingSpinner from '../components/LoadingSpinner.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
 import QrModal from '../components/QrModal.jsx';
+import ApiImage from '../components/ApiImage.jsx';
 
 export default function AdminDashboard() {
   const [overview, setOverview] = useState(null);
@@ -247,7 +248,7 @@ export default function AdminDashboard() {
                         key={item.id}
                         className="rounded-2xl border border-[#E7DFD1] p-3 flex items-center gap-3.5 bg-[#FBF9F4]"
                       >
-                        <img
+                        <ApiImage
                           src={item.thumbnail_url}
                           alt={item.original_filename}
                           loading="lazy"

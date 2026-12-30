@@ -22,6 +22,7 @@ import LoadingSpinner from '../components/LoadingSpinner.jsx';
 import StatusBadge from '../components/StatusBadge.jsx';
 import LightboxDialog from '../components/LightboxDialog.jsx';
 import QrModal from '../components/QrModal.jsx';
+import ApiImage from '../components/ApiImage.jsx';
 
 export default function EventManagePage() {
   const { eventId } = useParams();
@@ -473,7 +474,7 @@ export default function EventManagePage() {
                     onClick={() => setLightboxIndex(index)}
                     className="relative aspect-[4/3] bg-[#F4EFE6] overflow-hidden text-left"
                   >
-                    <img
+                    <ApiImage
                       src={photo.thumbnail_url}
                       alt={photo.original_filename}
                       loading="lazy"

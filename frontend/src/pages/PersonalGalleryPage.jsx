@@ -14,6 +14,7 @@ import {
 import { extractErrorMessage, guestApi } from '../api/client.js';
 import { BrandMark } from '../components/Navbar.jsx';
 import LightboxDialog from '../components/LightboxDialog.jsx';
+import ApiImage, { downloadApiFile } from '../components/ApiImage.jsx';
 
 export default function PersonalGalleryPage({ eventToken, searchResult, onSearchAgain }) {
   const matches = searchResult?.matches || [];
@@ -171,7 +172,7 @@ export default function PersonalGalleryPage({ eventToken, searchResult, onSearch
                     className="block w-full aspect-[4/5] bg-[#F4EFE6] overflow-hidden text-left"
                     aria-label={`Open ${photo.original_filename} in full screen`}
                   >
-                    <img
+                    <ApiImage
                       src={photo.thumbnail_url}
                       alt={photo.original_filename}
                       decoding="async"
@@ -206,14 +207,14 @@ export default function PersonalGalleryPage({ eventToken, searchResult, onSearch
                       <Users className="w-3 h-3 text-[#B89352] shrink-0" />
                       {photo.face_count} {photo.face_count === 1 ? 'face' : 'faces'}
                     </span>
-                    <a
-                      href={photo.download_url}
-                      download={photo.original_filename}
+                    <button
+                      type="button"
+                      onClick={() => downloadApiFile(photo.download_url, photo.original_filename)}
                       className="p-1.5 rounded-full hover:bg-[#F4EFE6] text-[#1F1B16] hover:text-[#A6803B] transition-colors"
                       aria-label={`Download ${photo.original_filename}`}
                     >
                       <Download className="w-4 h-4" />
-                    </a>
+                    </button>
                   </div>
                 </article>
               );
